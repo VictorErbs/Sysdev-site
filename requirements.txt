@@ -1,0 +1,8 @@
+Flask==3.0.3
+Flask-Talisman==1.1.0
+Flask-WTF==1.2.1
+WTForms==3.1.2
+SQLAlchemy==2.0.35
+markupsafe==2.1.5
+bandit==1.7.9
+requests==2.32.3

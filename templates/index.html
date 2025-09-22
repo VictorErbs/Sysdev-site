@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysDev - Fórum Seguro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='security-check.js') }}"></script>
+</head>
+<body>
+    <h1>Bem-vindo ao Fórum da SysDev</h1>
+
+    <div class="security-note">
+        <strong>Nota de Segurança:</strong> Esta aplicação implementa medidas contra XSS, incluindo sanitização de entrada, CSP restritivo e proteção CSRF. Teste inserindo código HTML/JavaScript para ver a proteção em ação.
+    </div>
+
+    <!-- Status de Segurança em Tempo Real -->
+    <div class="security-status" id="security-status">
+        <h3>🛡️ Status de Segurança</h3>
+        <div class="status-indicators">
+            <div class="status-item" id="xss-status">
+                <span class="status-icon">🔍</span>
+                <span class="status-text">Verificando XSS...</span>
+            </div>
+            <div class="status-item" id="csp-status">
+                <span class="status-icon">🛡️</span>
+                <span class="status-text">Verificando CSP...</span>
+            </div>
+            <div class="status-item" id="csrf-status">
+                <span class="status-icon">🔐</span>
+                <span class="status-text">Verificando CSRF...</span>
+            </div>
+            <div class="status-item" id="validation-status">
+                <span class="status-icon">✅</span>
+                <span class="status-text">Verificando validação...</span>
+            </div>
+        </div>
+        <div class="security-actions">
+            <button onclick="SysDevSecurity.checkXSS()" class="security-btn">Verificar XSS</button>
+            <button onclick="SysDevSecurity.checkCSP()" class="security-btn">Verificar CSP</button>
+            <button onclick="SysDevSecurity.testXSS()" class="security-btn">Testar XSS</button>
+            <button onclick="SysDevSecurity.showNotification('Teste de notificação!', 'info')" class="security-btn">Testar Notificação</button>
+        </div>
+    </div>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        {{ form.text.label }} {{ form.text }}
+        {% if form.text.errors %}
+            <ul class="errors">
+                {% for error in form.text.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {{ form.submit }}
+    </form>
+
+    <h2>Comentários: ({{ comments|length }} total)</h2>
+    {% if comments %}
+    <ul>
+        {% for comment in comments %}
+            <li>{{ comment.text | safe }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p><em>Nenhum comentário ainda. Seja o primeiro!</em></p>
+    {% endif %}
+</body>
+</html>

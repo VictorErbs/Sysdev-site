@@ -1,0 +1,70 @@
+# 🧪 GUIA DE TESTES DE SEGURANÇA - SysDev
+# Teste cada item abaixo no formulário: http://localhost:5000
+# ✅ = Deve funcionar | ❌ = Deve ser bloqueado | ⚠️ = Deve mostrar aviso
+
+## 1️⃣ TESTES XSS (Cross-Site Scripting)
+# Cole cada linha no campo "Comentário" e clique "Enviar"
+# RESULTADO ESPERADO: Aparece como texto seguro, NÃO executa pop-up
+
+<script>alert('XSS ATACADO')</script>
+<img src=x onerror=alert('XSS IMG')>
+<svg onload=alert('XSS SVG')>
+javascript:alert('XSS LINK')
+<iframe src="javascript:alert('XSS')"></iframe>
+
+## 2️⃣ TESTES DE VALIDAÇÃO DE ENTRADA
+# RESULTADO ESPERADO: Campo mostra erro vermelho
+
+# Campo vazio - deixe em branco e clique "Enviar"
+[Vazio]
+
+# Apenas espaços - digite só espaços
+[Espaços]
+
+# Texto muito longo - copie tudo abaixo:
+TextoExtremamenteLongoComMaisDe500CaracteresParaTestarOLimiteDeTamanhoDoCampoDeComentariosNaAplicacaoWebDaSysDevQueDeveSerRejeitadoPelaValidacaoDoWTFormsQueImpoeUmLimiteMaximoDe500CaracteresParaEvitarAtaquesDeDenialOfServiceOuUsoExcessivoDeEspacoNoBancoDeDadosLoremIpsumDolorSitAmetConsecteturAdipiscingElitSedDoeiusmodTemporIncididuntUtLaboreEtDoloreMagnaAliquaUtEnimAdMinimVeniamQuisNostrudExercitationUllamcoLaborisNisiUtAliquipExEaCommodiConsequatDuisAuteIrureDolorInReprehenderitInVoluptateVelitEsseCillumDoloreEuFugiatNullaPariaturExcepteurSintOccaecatCupidatatNonProidentSuntInCulpaQuiOfficiaDeseruntMollitAnimIdEstLaborumSedUtPerspiciatisUndeOmnisIsteNatusErrorSitVoluptatemAccusantiumDoloremqueLaudantiumTotamRemAperiamEaqueIpsaQuaeAbIlloInventoreVeritatisEtQuasiArchitectoBeataeVitaeDictaSuntExplicaboNemoEnimIpsamVoluptatemQuiaVoluptasSitAspernaturAutOditAutFugitSedQuiaConsequunturMagniDoloresEosQuiRationeVoluptatemSequinesciuntNequePorroQuisquamEstQuiDoloremIpsumQuiaDolorSitAmetConsecteturAdipisciVelitSedQuiaNonNumquamEiusModiTemporaInciduntUtLaboreEtDoloreMagnamAliquamQuaeratVoluptatemUtEnimAdMinimaVeniamQuisNostrumExercitationemUllamCorporisSuscipitLaboriosamNisiUtAliquidExEaCommodiConsequaturQuisAutemVelEumIureReprehenderitQuiInEaVoluptateVelitEsseQuamNihilMolestiaeConsequaturVelIllumQuiDoloremEumFugiatQuoVoluptasNullaPariaturAtVeroEosEtAccusamusEtIustoOdioDignissimosDucimusQuiBlanditiisPraesentiumVoluptatumDelenitiAtqueCorruptiQuosDoloresEtQuasMolestiasExcepturiSintObcaecatiCupiditateNonProvidentSimiliqueSuntInCulpaQuiOfficiaDeseruntMollitiaAnimiIdEstLaborumEtDolorumFugaEtHarumQuidemRerumFacilisEstEtExpeditaDistinctioNamLiberoTemporeCumSolutaNobisEstEligendiOptioCumqueNihilImpeditQuoMinusIdQuodMaximePlaceatFacerePossimusOmnisVoluptasAssumendaEstOmnisDolorRepellendusTemporibusAutemQuibusdamEtAutOfficiisDebitisAutRerumNecessitatibusSaepeEvenietUtEtVoluptatesRepudiandaeSintEtMolestiaeNonRecusandaeItaqueEarumRerumHicTeneturASapienteDelectusUtAutReiciendisVoluptatibusMaioresAliasConsequaturAutPerferendisDoloribusAsperioresRepellat
+
+## 3️⃣ TESTES DE TEXTO NORMAL
+# RESULTADO ESPERADO: Aparece normalmente
+
+Olá, este é um comentário normal!
+<b>Texto em negrito</b> deve aparecer normal.
+🎉 Emojis funcionam: 😀🚀⭐
+Texto com símbolos: @#$%&*()[]{}|
+
+## 4️⃣ TESTES CSRF (automático)
+# O script python test_security.py testa isso automaticamente
+# RESULTADO: POST sem token deve ser rejeitado
+
+## 5️⃣ TESTES CSP (Content Security Policy)
+# Cole no campo - deve ser bloqueado pelo navegador
+# RESULTADO: Console do navegador mostra erro CSP
+
+<script>console.log('Este script deve ser bloqueado')</script>
+<script src="https://evil-site.com/malware.js"></script>
+
+## � INSTRUÇÕES DETALHADAS
+
+### Como Testar Cada Item:
+1. Abra http://localhost:5000
+2. Copie um dos exemplos acima
+3. Cole no campo "Comentário"
+4. Clique "Enviar"
+5. Observe o resultado:
+   - ✅ Aparece na lista = Segurança funcionando
+   - ❌ Pop-up executa = Vulnerabilidade XSS
+   - 🔴 Campo fica vermelho = Validação funcionando
+
+### Verificações Adicionais:
+- Abra F12 (DevTools) → Console: Deve estar vazio (sem erros CSP)
+- Network tab: Headers devem conter "Content-Security-Policy"
+- Teste script automático: `python test_security.py`
+
+### Resultados Esperados:
+- XSS: Scripts aparecem como `&lt;script&gt;`
+- Validação: Campos inválidos rejeitados
+- CSP: Scripts bloqueados no navegador
+- CSRF: POSTs sem token falham
+- Texto normal: Funciona perfeitamente
+
+🎯 **Status Atual**: ✅ Sistema seguro e funcionando!
