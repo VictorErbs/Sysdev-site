@@ -57,9 +57,9 @@ Ou manualmente:
 - `templates/index.html`: Template HTML com CSS responsivo
 - `static/styles.css`: Estilos para apresentação
 - `test_security.py`: Script automatizado de testes
-- `demo_seguranca.py`: **NOVO** - Demonstração interativa de segurança
-- `test_payloads.txt`: **NOVO** - Casos de teste manuais intuitivos
-- `APRESENTACAO_SEGURANCA.md`: **NOVO** - Guia completo para apresentação
+- `demo_seguranca.py`: Demonstração interativa de segurança
+- `test_payloads.txt`: Casos de teste manuais intuitivos
+- `APRESENTACAO_SEGURANCA.md`: Guia completo para apresentação
 - `requirements.txt`: Dependências Python
 - `dockerfile`: Configuração Docker
 - `docker-compose.yml`: Orquestração de containers
